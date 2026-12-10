@@ -4,13 +4,14 @@ Content-Type: application/json
   "username": "admin",
   "password": "admin"
 }
+
 ### Get auth token
 ### Admin token: Authorization: Basic YWRtaW46YWRtaW4=
 POST http://localhost:4111/api/v1/auth/login
 Content-Type: application/json
 {
-  "username": "kate19981",
-  "password": "Kate19981!"
+  "username": "Kate1988",
+  "password": "Kate19988!"
 }
 
 ### Positive test: Admin can create new user with correct data
@@ -19,8 +20,19 @@ Content-Type: application/json
 Authorization: Basic YWRtaW46YWRtaW4=
 
 {
-  "username": "kate19988",
+  "username": "Kate1988",
   "password": "Kate19988!",
+  "role": "USER"
+}
+
+### Positive test: Admin can create new user with correct data
+POST http://localhost:4111/api/v1/admin/users
+Content-Type: application/json
+Authorization: Basic YWRtaW46YWRtaW4=
+
+{
+  "username": "mary1994",
+  "password": "Mary1994$",
   "role": "USER"
 }
 
@@ -42,7 +54,7 @@ Authorization: Basic YWRtaW46YWRtaW4=
 
 {
   "username": "ab",
-  "password": "{{$random.alphanumeric(10)}}#",
+  "password": "{{$random.alphanumeric(10)}}@",
   "role": "USER"
 }
 
@@ -141,7 +153,7 @@ Authorization: Basic YWRtaW46YWRtaW4=
 
 {
   "username": "{{$random.alphanumeric(10)}}",
-  "password": "Qwerty1 #",
+  "password": "Qwerty1 @",
   "role": "USER"
 }
 
@@ -170,9 +182,9 @@ Authorization: Basic YWRtaW46YWRtaW4=
 ### Positive test: Authorized user can create account
 POST http://localhost:4111/api/v1/accounts
 Content-Type: application/json
-Authorization: Basic a2F0ZTE5OTg4OkthdGUxOTk4OCE=
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
 
 ### Positive test: Check account was created
 GET http://localhost:4111/api/v1/customer/accounts
 Content-Type: application/json
-Authorization: Basic a2F0ZTE5OTg4OkthdGUxOTk4OCE=
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
