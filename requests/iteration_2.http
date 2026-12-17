@@ -1,0 +1,483 @@
+### User can deposit 0.01
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "id": 2,
+  "balance": 0.01
+}
+
+### Positive test: User can deposit 4999.99
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "id": 2,
+  "balance": 4999.99
+}
+
+### Positive test: User can deposit 5000
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "id": 1,
+  "balance": 5000
+}
+
+### Negative test: User cannot deposit 5000.01
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "id": 2,
+  "balance": 5000.01
+}
+
+### Negative test: User cannot deposit 0
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "id": 2,
+  "balance": 0
+}
+
+### Negative test: User cannot deposit -0.01
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "id": 2,
+  "balance": -0.01
+}
+
+### Negative test: User cannot make deposit in someone else's account
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "id": 1,
+  "balance": 0.01
+}
+
+### Negative test: User cannot make deposit into a non-existent account
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "id": 50000,
+  "balance": 0.01
+}
+
+### Negative test: User cannot make deposit into an account with empty id
+POST http://localhost:4111/api/v1/accounts/deposit
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "balance": 0.01
+}
+
+###
+### Positive test: User can transfer 0.01 from one of their accounts to another
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 4,
+  "amount": 0.01
+}
+
+### Positive test: User can transfer 9999.99 from one of their accounts to another
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 4,
+  "amount": 9999.99
+}
+
+### Positive test: User can transfer 10 000 from one of their accounts to another
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 4,
+  "receiverAccountId": 2,
+  "amount": 10000
+}
+
+### Negative test: User cannot transfer 10000.01 from one of their accounts to another
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 4,
+  "amount": 10000.01
+}
+
+### Negative test: User cannot transfer 0 from one of their accounts to another
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 4,
+  "amount": 0
+}
+
+### Negative test: User cannot transfer -0.01 from one of their accounts to another
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 4,
+  "amount": -0.01
+}
+
+### Positive test: User can transfer 0.01 from their account to someone else's.
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 1,
+  "amount": 0.01
+}
+
+### Positive test: User can transfer 9999.99 from their account to someone else's
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 1,
+  "amount": 9999.99
+}
+
+### Positive test: User can transfer 10 000 from their account to someone else's
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 2,
+  "amount": 10000
+}
+
+### Negative test: User cannot transfer 10000.01 from their account to someone else's
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 1,
+  "amount": 10000.01
+}
+
+### Negative test: User cannot transfer 0 from their account to someone else's
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 1,
+  "amount": 0
+}
+
+### Negative test: User cannot transfer -0.01 from their account to someone else's
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 1,
+  "amount": -0.01
+}
+
+### User can transfer 5,000 from an account with a balance of 5000 to another of their accounts.
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "senderAccountId": 5,
+  "receiverAccountId": 1,
+  "amount": 5000
+}
+
+### Negative test: User cannot transfer 5000 from an account with a balance of 4999.99 to another of their accounts.
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "senderAccountId": 5,
+  "receiverAccountId": 1,
+  "amount": 5000
+}
+
+### User can transfer 5,000 from an account with a balance of 5000 to another user's account.
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 1,
+  "receiverAccountId": 3,
+  "amount": 5000
+}
+
+### Negative test: User cannot transfer 5000 from an account with a balance of 4999.99 to another user's account.
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 2,
+  "receiverAccountId": 4,
+  "amount": 5000
+}
+
+### Negative test: User cannot transfer 3000 from one another user's account to another
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 3,
+  "receiverAccountId": 4,
+  "amount": 3000
+}
+
+### Negative test: User cannot transfer 1000 from an another user's account to own
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
+{
+  "senderAccountId": 3,
+  "receiverAccountId": 1,
+  "amount": 1000
+}
+
+### Negative test: User cannot transfer 1000 from their account to inexistent
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "senderAccountId": 3,
+  "receiverAccountId": 10,
+  "amount": 1000
+}
+
+### Negative test: User can transfer 0.01 to the same their account
+POST http://localhost:4111/api/v1/accounts/transfer
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "senderAccountId": 3,
+  "receiverAccountId": 3,
+  "amount": 0.01
+}
+
+
+### 3 Change user name
+### Positive test: User can change their profile name to two words from letters separated by a space: Mary Doe
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Mary Doe"
+}
+
+### Positive test: User can change their name to two words in uppercase: ALEX SMITH
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "ALEX SMITH"
+}
+
+### Positive test: User can change their name to two words in different cases: jOHN sMITH
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "jOHN sMITH"
+}
+
+### Positive test: User can change their name to two words in lowercase: isaac newton
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "isaac newton"
+}
+
+### Negative test: User cannot change their name to an empty string: ""
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": ""
+}
+
+### Negative test: User cannot change their name to an empty string consisting of spaces: "   "
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "   "
+}
+
+### Negative test: User cannot change their profile name to a single word consisting of letters: "John"
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "John"
+}
+
+### Negative test: User cannot change their name to three words separated by spaces: Ivanov Petr Sidorovich
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Ivanov Petr Sidorovich"
+}
+
+### Negative test: User cannot change their profile name to two words consisting of letters separated by two or more spaces: Ivan  Ivanov
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Ivan  Ivanov"
+}
+
+### Negative test: User cannot change their profile name to two words with a space at the beginning: " Ivan Ivanov"
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": " Ivan Ivanov"
+}
+
+### Negative test: User cannot change their profile name to two words with a trailing space: "Ivan Ivanov "
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Ivan Ivanov "
+}
+
+### Negative test: User cannot change their profile name to two words if the first word contains at least one digit: "Ivan1 Petrov"
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Ivan1 Petrov"
+}
+
+### Negative test: User cannot change their profile name to two words if the second word contains at least one digit "Ivan Kozlov5"
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Ivan Kozlov5"
+}
+
+### Negative test: User cannot change their profile name to two words if the first word contains at least one special character: Kate@ Maslova
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Kate@ Maslova"
+}
+
+### Negative test: User cannot change their profile name to two words if the second word contains at least one special character: Otto Shmidt#
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Otto Shmidt#"
+}
+
+### Negative test: User cannot change their profile name to two words consisting of digits, separated by a space: 12 456
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "12 456"
+}
+
+### Negative test: User cannot change their profile name to two words consisting of special characters, separated by a space: @#$ %^&
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "@#$ %^&"
+}
+
+### The initial requirement does not specify the minimum or maximum word length.
+# Therefore, these constraints should first be agreed upon with an analyst.
+# For this illustrative example, I propose the following constraints:
+# - The minimum length for each word is 2 characters.
+# - The maximum length for each word is 20 characters.
+# - The name must consist of exactly two words, separated by a single space.
+
+### Positive tests:
+### - User can change the profile name to two words, each containing 2 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Al Ra"
+}
+
+### - User can change the profile name when the first word contains 20 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Mayamanushyacharitra Doe"
+}
+
+### - User can change the profile name when the second word contains 20 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "John Mayamanushyacharitra"
+}
+
+### Negative tests:
+### User cannot change the profile name when the first word contains only 1 character.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "M Smith"
+}
+
+### User cannot change the profile name when the second word contains only 1 character.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "John D"
+}
+
+### User cannot change the profile name when the first word contains 21 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Mayamanushyacharitraa Doe"
+}
+
+### User cannot change the profile name when the second word contains 21 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Alex Mayamanushyacharitraa"
+}
