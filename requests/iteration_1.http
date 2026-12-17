@@ -182,7 +182,7 @@ Authorization: Basic YWRtaW46YWRtaW4=
 ### Positive test: Authorized user can create account
 POST http://localhost:4111/api/v1/accounts
 Content-Type: application/json
-Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
 
 ### Positive test: Check account was created
 GET http://localhost:4111/api/v1/customer/accounts

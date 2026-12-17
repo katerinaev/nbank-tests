@@ -75,7 +75,6 @@ POST http://localhost:4111/api/v1/accounts/deposit
 Content-Type: application/json
 Authorization: Basic S2F0ZTE5ODg6S2F0ZTE5OTg4IQ==
 {
-  "id": ,
   "balance": 0.01
 }
 
@@ -416,4 +415,69 @@ Content-Type: application/json
 Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
 {
   "name": "@#$ %^&"
+}
+
+### The initial requirement does not specify the minimum or maximum word length.
+# Therefore, these constraints should first be agreed upon with an analyst.
+# For this illustrative example, I propose the following constraints:
+# - The minimum length for each word is 2 characters.
+# - The maximum length for each word is 20 characters.
+# - The name must consist of exactly two words, separated by a single space.
+
+### Positive tests:
+### - User can change the profile name to two words, each containing 2 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Al Ra"
+}
+
+### - User can change the profile name when the first word contains 20 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Mayamanushyacharitra Doe"
+}
+
+### - User can change the profile name when the second word contains 20 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "John Mayamanushyacharitra"
+}
+
+### Negative tests:
+### User cannot change the profile name when the first word contains only 1 character.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "M Smith"
+}
+
+### User cannot change the profile name when the second word contains only 1 character.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "John D"
+}
+
+### User cannot change the profile name when the first word contains 21 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Mayamanushyacharitraa Doe"
+}
+
+### User cannot change the profile name when the second word contains 21 characters.
+PUT http://localhost:4111/api/v1/customer/profile
+Content-Type: application/json
+Authorization: Basic bWFyeTE5OTQ6TWFyeTE5OTQk
+{
+  "name": "Alex Mayamanushyacharitraa"
 }
